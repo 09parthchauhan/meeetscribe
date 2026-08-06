@@ -38,7 +38,6 @@ def upload_and_transcribe(audio_file_path):
             "Authorization": f"Bearer {api_key}"
         }
         
-        # Open file
         with open(audio_file_path, 'rb') as f:
             files = {
                 'file': (os.path.basename(audio_file_path), f, 'audio/mpeg')
@@ -52,7 +51,6 @@ def upload_and_transcribe(audio_file_path):
                 #'with_timestamps': 'true'
             }
             
-
             response = requests.post(upload_url, headers=headers, files=files, data=data)
         
         if response.status_code != 200:
