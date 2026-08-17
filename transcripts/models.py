@@ -1,6 +1,3 @@
-from dataclasses import field
-from email.policy import default
-from tokenize import blank_re
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
@@ -38,7 +35,7 @@ class Meeting(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='meetings')
     title = models.CharField(max_length=255, blank=True)
     #audio file
-    audio_file = models.FileField(upload_to='/audios/')
+    audio_file = models.FileField(upload_to='audios/%Y/%m/')
     file_size = models.IntegerField(help_text='File size in bytes', null=True, blank=True)
     duration_seconds = models.IntegerField(help_text='Duration in seconds', null=True, blank=True)
     #meeting metadata
@@ -66,6 +63,6 @@ class Meeting(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.title or 'Untitled'} - {self.user.email} ({self.status})"
+        return f"{self.title or 'Untitled'} - {self.user.get_username()} ({self.status})"
 
      
